@@ -10,12 +10,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           fetch-depth: 0 # Get all history to allow automatic versioning using MinVer
 
       - name: Setup Dotnet
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@55ec9447dda3d1cf6bd587150f3262f30ee10815 # v3.4.2
         with:
           dotnet-version: '8.x'
 
@@ -47,7 +48,7 @@ jobs:
           zip -r ../DotRecast.Recast.Demo-${{ steps.version.outputs.version}}.zip ./
         if: success()
 
-      - uses: release-drafter/release-drafter@master
+      - uses: release-drafter/release-drafter@e17016306915233cca7d6e026d689d18b1bb998b # main@2026-12-09 (原 @master 分支已不存在)
         with:
           version: ${{ steps.version.outputs.version }}
           publish: true
@@ -55,7 +56,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: zip Upload
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v0.1.15
         with:
           files: |
             DotRecast.Recast.Demo-${{ steps.version.outputs.version}}.zip
@@ -63,3 +64,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
         
+# workflow re-registration trigger 2026-10-26T13:45:38Z
+# workflow re-registration trigger 2026-10-26T16:44:24Z
